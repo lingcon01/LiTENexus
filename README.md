@@ -4,15 +4,22 @@
 
 <h2>An End-to-End Virtual Drug Discovery System Based on Quantum Chemical Grounding</h2>
 
+<p>From atomic charges and molecular dipoles to virtual screening and molecular design</p>
+
 <p>
-  Physics-informed molecular intelligence for next-generation AI-driven drug discovery
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/Python-3.12-blue.svg" alt="Python 3.12"></a>
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/PyTorch-2.4%20%26%202.6-red.svg" alt="PyTorch 2.4 and 2.6"></a>
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/CUDA-12.4-478333.svg" alt="CUDA 12.4"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache License 2.0"></a>
+  <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1"><img src="https://img.shields.io/badge/ChemRxiv-v1-6353ae.svg" alt="ChemRxiv v1"></a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg">
-  <img src="https://img.shields.io/badge/PyTorch-2.0+-red.svg">
-  <img src="https://img.shields.io/badge/License-Apache%202.0-green.svg">
-  <img src="https://img.shields.io/badge/Status-Active-success.svg">
+  <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1">Preprint</a> ·
+  <a href="https://cadd.zju.edu.cn/litenexus/">Online Platform</a> ·
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-key-features">Examples</a> ·
+  <a href="#-citation">Citation</a>
 </p>
 
 </div>
@@ -21,188 +28,184 @@
 
 ## ✨ Overview
 
-LiTENexus is a physics-grounded, end-to-end AI-aided drug discovery (AIDD) framework designed to bridge microscopic quantum chemical principles with macroscopic pharmacological applications. The system is built upon the **Quantum Chemical Information Injection (QCII)** mechanism and powered by the foundational **LiTEN-Base** operator.
+**LiTENexus** brings five molecular modeling tasks into one command-line interface. You can start with a 3D structure to predict atomic charges, a compound library to screen against a protein, or a set of targets to generate new molecules.
+
+The [LiTENexus preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1) introduces **Quantum Chemical Information Injection (QCII)**. Its first implementation, **LiTEN-Base**, uses field reconstruction to capture how molecular geometry and long-range polarization influence the representation of each atom.
+
 <p align="center">
-  <img src="assets/abstract figure.png" alt="LiTENexus framework" width="85%">
+  <a href="assets/abstract%20figure.png"><img src="assets/abstract%20figure.png" alt="LiTENexus framework showing the path from molecular conformations to screening and design, and how the models relate to LiTEN-Base" width="85%"></a>
 </p>
 
-
-Unlike conventional molecular representation models that primarily learn statistical correlations from data, LiTENexus dynamically integrates quantum chemical laws into neural operators, enabling:
-
-- 🔬 Enhanced out-of-distribution (OOD) generalization
-- 🧠 Improved mechanistic interpretability
-- ⚛️ Quantum-level microscopic property prediction
-- 💊 High-performance ADMET prediction
-- 🔗 Cross-modal virtual screening
-- 🚀 End-to-end virtual drug discovery workflows
-
----
-
-## 🌟 Key Features
-
-### ⚛️ Quantum-Chemical Grounded Representation Learning
-
-- Physics-informed neural operator architecture
-- Dynamic injection of quantum chemical information
-- Field reconstruction paradigm for spatial topology and polarization modeling
-- Unified latent representation across molecular tasks
-
-### 🧪 Microscopic Property Prediction
-
-- Quantum-level accuracy comparable to DFT methods
-- 2–3 orders of magnitude faster than conventional DFT calculations
-- Support for:
-
-  - Energy prediction
-  - Force prediction
-  - Charge distribution
-  - Molecular conformational analysis
-
-### 💊 ADMET Modeling
-
-- State-of-the-art performance across multiple benchmarks
-- Strong generalization to:
-
-  - Natural products
-  - Cyclic peptides
-  - Complex out-of-distribution molecular spaces
-
-- Multi-task pharmacokinetic property prediction
-
-### 🔍 Virtual Screening
-
-- Quantum Manifold Dense Retrieval (QMDR)
-- Cross-modal molecular representation alignment
-- Efficient ligand retrieval and ranking
-- High enrichment performance on benchmark datasets
+<p align="center">
+  <em>The <a href="https://github.com/lingcon01/LiTENexus/blob/main/assets/abstract%20figure.png">full framework</a> includes LiTEN-FF for conformational search. The LiTENexus command-line interface covers the five tasks listed below.</em>
+</p>
 
 ---
 
 ## 🧩 Modular Ecosystem
 
-LiTENexus is composed of multiple interoperable modules:
+| Task | What you provide | What you get |
+| --- | --- | --- |
+| **LiTEN-Micro** · `micro` | Neutral molecules with 3D coordinates in an SDF file | Dipole magnitudes, three-component dipole vectors, and per-atom MBIS charges |
+| **LiTEN-ADMET** · `admet` | A SMILES string, a CSV with a `smiles` column, or an SDF file | Predictions for up to 77 endpoints across nine task groups |
+| **LiTENCLIP** · `clip` | Ligand and pocket LMDB files plus a protein FASTA file | A ranked ligand list with pocket, protein, and combined scores |
+| **Mol-Craft** · `molcraft` | A lead molecule, objectives, and structural constraints in JSON | Candidate structures, predicted property changes, and a shortlist |
+| **LaMGen** · `lamgen` | Target IDs and ESMC embeddings for one, two, or three proteins | Generated SMILES, torsion angles, raw tokens, and parsing status |
 
-| Module | Description |
-|---|---|
-| **LiTEN-Base** | Foundational quantum-aware representation operator |
-| **LiTEN-FF** | Molecular force field and conformational modeling |
-| **LiTEN-Micro** | Microscopic physicochemical property prediction |
-| **LiTEN-ADMET** | Pharmacokinetic and toxicity prediction |
-| **LiTENCLIP** | Cross-modal molecular retrieval and screening |
+The short name in each row is the task argument for `./run_litenexus.py run <task>`.
+
+---
+
+## 🚀 Quick Start
+
+**Access.** Explore the [LiTENexus online platform](https://cadd.zju.edu.cn/litenexus/) or read the [preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1). This repository contains the project overview and framework figure. The commands below require a separate installation of the LiTENexus inference package, including its model weights and sample inputs.
+
+Run the examples from the directory containing `run_litenexus.py`. The reference setup uses Python 3.12 with PyTorch 2.4 for Micro, ADMET, CLIP, and Mol-Craft, and PyTorch 2.6 for LaMGen. Set `PYTHON_BIN` and `LAMGEN_PYTHON_BIN` to point to the respective interpreters.
+
+### Predict properties for one molecule
+
+```bash
+./run_litenexus.py list
+./run_litenexus.py check admet
+./run_litenexus.py run admet --smiles CCO
+```
+
+The last command predicts 77 properties for ethanol across nine task groups. Open the run directory printed in the terminal. Here are three predictions from `admet/admetlab3_pcp_reg_predictions.csv`, rounded to four decimal places.
+
+| `smiles` | `logS` | `logD7.4` | `logP` |
+| --- | --- | --- | --- |
+| `CCO` | 1.4865 | -0.2747 | -0.3451 |
+
+### Run all five examples
+
+```bash
+./run_litenexus.py check
+./run_litenexus.py run all
+```
+
+The default LiTENCLIP and Mol-Craft examples require CUDA. Each run creates a directory under `outputs/` with a log and a results folder for each selected task. Set `OUTPUT_ROOT` to change the parent directory.
+
+---
+
+## 🌟 Key Features
+
+### ⚛️ Atomic Charges and Molecular Dipoles
+
+```bash
+./run_litenexus.py run micro --input_sdf data/micro/co_biogen_dipole.sdf
+```
+
+LiTEN-Micro preserves the atom order in `micro/predictions.sdf`. Use `PRED_MBIS_CHARGES` to map each charge back to its atom. The fields `PRED_DIPOLE_VEC` and `PRED_DIPOLE_TOTAL` give the three Cartesian components and the magnitude of the molecular dipole.
+
+### 💊 ADMET Prediction for a Compound Library
+
+```bash
+./run_litenexus.py run admet --smiles_csv data/admet/example.csv --task_class absorption_reg
+```
+
+This example predicts Caco-2 and MDCK permeability for six compounds. To use your own library, keep the lowercase `smiles` column. An optional `id` or `uid` column preserves compound identifiers.
+
+### 🔍 Virtual Screening for ABL1
+
+```bash
+./run_litenexus.py run clip
+```
+
+The ABL1 example ranks 24 ligands. In `clip/ranking.csv`, compare `pocket_score` and `protein_score` to see how each branch contributes to the final `score`.
+
+**Sequence coverage.** The protein branch accepts 512 tokens, including two special tokens. For ABL1, it reads the first 510 of 1,130 residues. The pocket branch encodes the supplied structure independently. See `clip.log` for sequence lengths.
+
+### 🧪 Lead Optimization with Mol-Craft
+
+```bash
+./run_litenexus.py run molcraft
+```
+
+In the reference run, the PRMT5 example scored 16 candidates and selected three. Compare `molcraft/scores.csv` with `molcraft/shortlist.csv` to see which candidates meet the configured property thresholds.
+
+### 🧬 Molecular Generation for One to Three Targets
+
+```bash
+./run_litenexus.py run lamgen --mode single
+./run_litenexus.py run lamgen --mode dual
+./run_litenexus.py run lamgen --mode triple
+```
+
+The examples use EGFR alone, EGFR with HER2, or EGFR with HER2 and ABL1. In `lamgen/generated.csv`, `valid_smiles` records whether RDKit parsed the structure and `ended` records whether the decoder sampled its end token.
+
+Append `--help` to any task command to inspect its options.
 
 ---
 
 ## 🏗️ System Architecture
 
+LiTEN-Micro, LiTEN-ADMET, and the ligand branch of LiTENCLIP share the LiTEN encoder interface. **Each task loads its own weights for the six encoder layers.** Micro uses scalar and vector features to predict dipoles. ADMET and LiTENCLIP pool scalar features for prediction and ranking.
+
+Mol-Craft uses ADMET gradients to choose where to edit a lead and ADMET predictions to score candidates. LaMGen uses a separate decoder conditioned on protein embeddings, with a dedicated checkpoint for each target count.
+
+<details>
+<summary>Directory layout of the inference package</summary>
+
 ```text
-               Microscopic Quantum Dynamics
-                              │
-                              ▼
-      Quantum Chemical Information Injection
-                         (QCII)
-                              │
-                              ▼
-         LiTEN-Base Universal Representation Engine
-                              │
-       ┌──────────────┬──────────────┬──────────────┬
-       ▼              ▼              ▼              ▼
-      LiTEN-FF    LiTEN-Micro   LiTEN-ADMET    LiTENCLIP
-       │              │              │              │
-      Conformation  Physicochemical  ADMET      Virtual
-      Modeling      Properties       Prediction  Screening
+LiTENexus/
+├── README.md             Project overview and quick start
+├── run_litenexus.py      Command-line entry point
+├── src/litenexus/        Argument parsing, task dispatch, and runtime checks
+├── models/               Task models and shared components
+├── checkpoints/          Trained weights
+├── configs/              Model settings and task parameters
+├── data/                 Sample molecules, proteins, and binding pockets
+├── resources/            Vocabularies and fragment libraries
+├── examples/             Runnable examples
+├── docs/                 Inference, architecture, setup, and validation
+├── tests/                Command-line regression tests
+├── scripts/              Task-specific inference scripts
+├── tools/                Molecular processing and scoring utilities
+└── outputs/              Run directories, results, and logs
 ```
 
----
-
-## 🚀 Highlights
-
-- ⚛️ Quantum-chemically grounded molecular representation learning
-- 🌍 Strong OOD generalization ability
-- 🔄 Unified microscopic-to-macroscopic modeling pipeline
-- 🧠 Physics-aware neural operator architecture
-- 🔍 Scalable virtual screening framework
-- 🧩 Modular and extensible design
+</details>
 
 ---
 
 ## 📊 Benchmark Performance
 
-### 💊 ADMET Prediction
+The [ChemRxiv preprint, version 1](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1) reports the following results on full benchmarks. The examples above use small inputs to check that inference runs correctly.
 
-- Outperformed more than 20 baseline models on proprietary datasets
-- Achieved leading performance on:
+| Application | Benchmark | Reported result |
+| --- | --- | --- |
+| Property prediction | PharmaBench | Leading results on 25 of 33 metrics |
+| Property prediction | ADMETlab 3.0 | Leading results on 62 of 77 tasks |
+| Virtual screening | DUD-E | EF<sub>1%</sub> = 44.06 |
+| Virtual screening | LIT-PCBA | EF<sub>1%</sub> = 6.77 |
 
-  - PharmaBench
-  - Biogen
-  - ADMETLAB 3.0
-
-### 🔍 Virtual Screening
-
-| Dataset | Performance |
-|---|---|
-| DUD-E | High enrichment performance |
-| LIT-PCBA | Strong retrieval capability |
-
-### ⚛️ Quantum Property Modeling
-
-- Near-DFT-level prediction accuracy
-- Significant computational acceleration compared with traditional quantum chemistry methods
-
----
-
-## 🧬 Applications
-
-LiTENexus can be applied to:
-
-- AI-aided drug discovery
-- Molecular property prediction
-- ADMET optimization
-- Lead compound screening
-- Molecular generation
-- Conformation analysis
-- Quantum chemistry acceleration
-- Physics-informed molecular modeling
-
----
-
-## 🌐 Online Platform
-
-The public **LiTENexus Platform** is under continuous development and expansion, aiming to provide open access to quantum-aware molecular modeling and AI-driven drug discovery tools.
-
-Current and upcoming functionalities include:
-
-- ⚛️ Quantum-level molecular property prediction
-- 💊 ADMET evaluation
-- 🧪 Molecular conformation optimization
-- 🔍 Cross-modal virtual screening
-- 🔗 Molecular retrieval and ranking
-- 🤖 Interactive AI-assisted drug discovery workflows
-
-### 🔗 Platform Access
-
-👉 **Platform Website:**  
-**https://cadd.zju.edu.cn/litenexus/**
-
-The platform is continuously being updated with new models, datasets, and drug discovery modules. More features and public services will be released progressively.
+The enrichment factor at 1% compares the hit rate in the top 1% of ranked compounds with the hit rate across the entire library.
 
 ---
 
 ## 📖 Citation
 
-If you find this project useful in your research, please cite:
+If you use LiTENexus in your research, please cite the [ChemRxiv preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1).
+
+**LiTENexus: An End-to-End Virtual Drug Discovery System Based on Quantum Chemical Grounding**  
+Qun Su, Qiaolin Gou, Hui Zhang, et al.  
+*ChemRxiv*, 15 May 2026 · Version 1 · [DOI 10.26434/chemrxiv.15003380/v1](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1)
 
 ```bibtex
-@article{
-doi:10.26434/chemrxiv.15003380/v1,
-author = {Qun Su  and Qiaolin Gou  and Hui Zhang  and Meijing Fang  and Kewen Wang  and Wangcong Tian  and Yurong Li  and Donghai Zhao  and Yitong Li  and Rui Qin  and Shicheng Chen  and Zijie Chen  and Peichen Pan  and Yu Kang  and Chang-Yu Hsieh  and Jike Wang  and Tingjun Hou },
-title = {LiTENexus: An End-to-End Virtual Drug Discovery System Based on Quantum Chemical Grounding},
-journal = {ChemRxiv},
-volume = {2026},
-number = {0515},
-pages = {},
-year = {2026},
-doi = {10.26434/chemrxiv.15003380/v1},
-URL = {https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15003380/v1}
+@article{Su2026LiTENexus,
+  title   = {{LiTENexus}: An End-to-End Virtual Drug Discovery System
+             Based on Quantum Chemical Grounding},
+  author  = {Su, Qun and Gou, Qiaolin and Zhang, Hui and Fang, Meijing and
+             Wang, Kewen and Tian, Wangcong and Li, Yurong and
+             Zhao, Donghai and Li, Yitong and Qin, Rui and
+             Chen, Shicheng and Chen, Zijie and Pan, Peichen and
+             Kang, Yu and Hsieh, Chang-Yu and Wang, Jike and
+             Hou, Tingjun},
+  journal = {ChemRxiv},
+  year    = {2026},
+  note    = {Preprint, version 1},
+  doi     = {10.26434/chemrxiv.15003380/v1},
+  url     = {https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1}
 }
 ```
 
@@ -219,7 +222,7 @@ URL = {https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15003380/v1}
 
 ## 📄 License
 
-This project is licensed under the Apache License 2.0.
+This repository is licensed under the [Apache License 2.0](LICENSE).
 
 ---
 
@@ -229,6 +232,6 @@ We thank all collaborators and contributors involved in the development of LiTEN
 
 ---
 
-## ⭐ Star History
+## ⭐ Support LiTENexus
 
 If you find this repository useful, please consider giving it a ⭐ on GitHub.
