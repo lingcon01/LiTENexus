@@ -18,6 +18,7 @@
   <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1">Preprint</a> ·
   <a href="https://cadd.zju.edu.cn/litenexus/">Online Platform</a> ·
   <a href="#-quick-start">Quick Start</a> ·
+  <a href="https://github.com/lingcon01/LiTENexus/releases/tag/weights-v1">Model Weights</a> ·
   <a href="#-key-features">Examples</a> ·
   <a href="#-citation">Citation</a>
 </p>
@@ -52,41 +53,45 @@ The [LiTENexus preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.1500338
 | **Mol-Craft** · `molcraft` | A lead molecule, objectives, and structural constraints in JSON | Candidate structures, predicted property changes, and a shortlist |
 | **LaMGen** · `lamgen` | Target IDs and ESMC embeddings for one, two, or three proteins | Generated SMILES, torsion angles, raw tokens, and parsing status |
 
-Use `./run_litenexus.py run <task>` with the short name in the first column. Each task has its own sample inputs.
+Use `bash run.sh <task>` with the short name in the first column. Each task has its own sample inputs.
 
 ---
 
 ## 🚀 Quick Start
 
-Clone the repository and list the five tasks with Python 3. The list command and command-line tests run without model weights.
+**Run all five examples with one command.** Use Linux x86-64, Bash, Python 3.12 with `venv`, and an NVIDIA GPU with a driver compatible with CUDA 12.4. For the first run, allow internet access and about 25 GB of free disk space for two PyTorch environments, installation caches, and 1.81 GB of model files.
+
+After downloading and extracting the [source ZIP](https://github.com/lingcon01/LiTENexus/archive/refs/heads/main.zip), open the project directory and run
 
 ```bash
-git clone https://github.com/lingcon01/LiTENexus.git
-cd LiTENexus
-./run_litenexus.py list
-python3 -m unittest discover -s tests
+bash run.sh
 ```
 
-**Before running inference**, set up the [Python environments](docs/environment.md) and place the required weights in [checkpoints/](checkpoints/README.md). This repository includes the example inputs and configuration files. Model weights are distributed separately.
+The script creates isolated environments under `.venv/`, downloads [release weights](https://github.com/lingcon01/LiTENexus/releases/tag/weights-v1) into `checkpoints/`, verifies their SHA-256 checksums, and runs the examples. Later runs reuse local files. See the [environment guide](docs/environment.md) to use existing Python installations.
 
 ### Predict properties for one molecule
 
+To run just LiTEN-ADMET for ethanol, use
+
 ```bash
-./run_litenexus.py check admet
-./run_litenexus.py run admet --smiles CCO
+bash run.sh admet --smiles CCO
 ```
 
-The last command predicts 77 properties for ethanol across [nine task groups](configs/admet/tasks.json). Open the run directory printed in the terminal. Here are three predictions from `admet/admetlab3_pcp_reg_predictions.csv`, rounded to four decimal places.
+This command predicts 77 properties for ethanol across [nine task groups](configs/admet/tasks.json). Open the run directory printed in the terminal. Here are three predictions from `admet/admetlab3_pcp_reg_predictions.csv`, rounded to four decimal places.
 
 | `smiles` | `logS` | `logD7.4` | `logP` |
 | --- | --- | --- | --- |
 | `CCO` | 1.4865 | -0.2747 | -0.3451 |
 
-### Run all five examples
+### Use an existing environment
+
+If the [dependencies](docs/environment.md) are already installed, the Python launcher can run individual tasks or all examples. It fetches the required weights automatically. The `download` command also works on a machine without a GPU.
 
 ```bash
-./run_litenexus.py check
-./run_litenexus.py run all
+python3 run_litenexus.py list
+python3 run_litenexus.py download all
+python3 run_litenexus.py check
+python3 run_litenexus.py run all
 ```
 
 The default LiTENCLIP and Mol-Craft examples require CUDA. Each run creates a directory under `outputs/` with a log and a results folder for each selected task. Set `OUTPUT_ROOT` to change the parent directory. See [validation](docs/validation.md) for expected output counts and reference comparisons.
@@ -98,7 +103,7 @@ The default LiTENCLIP and Mol-Craft examples require CUDA. Each run creates a di
 ### ⚛️ Atomic Charges and Molecular Dipoles
 
 ```bash
-./run_litenexus.py run micro --input_sdf data/micro/co_biogen_dipole.sdf
+bash run.sh micro --input_sdf data/micro/co_biogen_dipole.sdf
 ```
 
 LiTEN-Micro preserves the atom order in `micro/predictions.sdf`. Use `PRED_MBIS_CHARGES` to map each charge back to its atom. The fields `PRED_DIPOLE_VEC` and `PRED_DIPOLE_TOTAL` give the three Cartesian components and the magnitude of the molecular dipole.
@@ -106,7 +111,7 @@ LiTEN-Micro preserves the atom order in `micro/predictions.sdf`. Use `PRED_MBIS_
 ### 💊 ADMET Prediction for a Compound Library
 
 ```bash
-./run_litenexus.py run admet --smiles_csv data/admet/example.csv --task_class absorption_reg
+bash run.sh admet --smiles_csv data/admet/example.csv --task_class absorption_reg
 ```
 
 This example predicts Caco-2 and MDCK permeability for [six compounds](data/admet/example.csv). To use your own library, keep the lowercase `smiles` column. An optional `id` or `uid` column preserves compound identifiers.
@@ -114,7 +119,7 @@ This example predicts Caco-2 and MDCK permeability for [six compounds](data/adme
 ### 🔍 Virtual Screening for ABL1
 
 ```bash
-./run_litenexus.py run clip
+bash run.sh clip
 ```
 
 The [ABL1 example](data/clip/abl1/) ranks 24 ligands. In `clip/ranking.csv`, compare `pocket_score` and `protein_score` to see how each branch contributes to the final `score`.
@@ -124,7 +129,7 @@ The [ABL1 example](data/clip/abl1/) ranks 24 ligands. In `clip/ranking.csv`, com
 ### 🧪 Lead Optimization with Mol-Craft
 
 ```bash
-./run_litenexus.py run molcraft
+bash run.sh molcraft
 ```
 
 In the reference run, the [PRMT5 example](configs/molcraft/PRMT5_gradient_smoke.json) scored 16 candidates and selected three. Compare `molcraft/scores.csv` with `molcraft/shortlist.csv` to see which candidates meet the configured property thresholds.
@@ -132,9 +137,9 @@ In the reference run, the [PRMT5 example](configs/molcraft/PRMT5_gradient_smoke.
 ### 🧬 Molecular Generation for One to Three Targets
 
 ```bash
-./run_litenexus.py run lamgen --mode single
-./run_litenexus.py run lamgen --mode dual
-./run_litenexus.py run lamgen --mode triple
+bash run.sh lamgen --mode single
+bash run.sh lamgen --mode dual
+bash run.sh lamgen --mode triple
 ```
 
 The examples use EGFR alone, EGFR with HER2, or EGFR with HER2 and ABL1. In `lamgen/generated.csv`, `valid_smiles` records whether RDKit parsed the structure and `ended` records whether the decoder sampled its end token.
@@ -152,10 +157,11 @@ Mol-Craft uses ADMET gradients to choose where to edit a lead and ADMET predicti
 ```text
 LiTENexus/
 ├── README.md             Project overview and quick start
+├── run.sh                Automatic setup and inference
 ├── run_litenexus.py      Command-line entry point
 ├── src/litenexus/        Argument parsing, task dispatch, and runtime checks
 ├── models/               Task models and shared components
-├── checkpoints/          Weight placement guide and local model weights
+├── checkpoints/          Release manifest and cached model weights
 ├── assets/               Framework illustration
 ├── configs/              Model settings and task parameters
 ├── data/                 Sample molecules, proteins, and binding pockets

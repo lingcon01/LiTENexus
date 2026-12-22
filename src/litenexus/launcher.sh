@@ -21,11 +21,19 @@ esac
 run_python() {
     local mod=$1 script=$2
     shift 2
-    local bin=${PYTHON_BIN:-$(command -v python3)}
+    local bin=${PYTHON_BIN:-} env_name=core
     local setting=PYTHON_BIN
     if [[ "$mod" == lamgen ]]; then
-        bin=${LAMGEN_PYTHON_BIN:-$(command -v python3)}
+        bin=${LAMGEN_PYTHON_BIN:-}
+        env_name=lamgen
         setting=LAMGEN_PYTHON_BIN
+    fi
+    if [[ -z "$bin" ]]; then
+        if [[ -f "$root/.venv/$env_name/.ready" ]]; then
+            bin="$root/.venv/$env_name/bin/python"
+        else
+            bin=$(command -v python3)
+        fi
     fi
     if [[ ! -x "$bin" ]]; then
         echo "Set $setting to a compatible Python executable for $mod." >&2

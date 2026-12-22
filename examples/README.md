@@ -1,6 +1,6 @@
 # 🧪 LiTENexus examples
 
-Run these commands from the project root. Each example uses the bundled [input data](../data/) and [configuration files](../configs/).
+Run `bash run.sh` from the project root for automatic setup and all five examples. The individual commands below reuse these environments. Each example uses the bundled [input data](../data/) and [configuration files](../configs/).
 
 | Task | Command | Result file |
 | --- | --- | --- |

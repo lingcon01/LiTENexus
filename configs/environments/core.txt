@@ -1,0 +1,15 @@
+--find-links https://data.pyg.org/whl/torch-2.4.0+cu124.html
+torch-cluster==1.6.3+pt24cu124
+torch-scatter==2.1.2+pt24cu124
+torch-geometric==2.7.0
+numpy==2.4.6
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==3.0.5
+rdkit==2025.9.1
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+lmdb==2.2.1
+pyyaml==6.0.3
+tqdm>=4.67,<5

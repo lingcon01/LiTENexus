@@ -1,0 +1,81 @@
+{
+  "release": "weights-v1",
+  "files": {
+    "admet/absorption_cla.pt": {
+      "sha256": "5c75579d1dae1e0d274f96a39f3259f399aae22e5b70eca30b9daf0a803026c7",
+      "size": 23255625
+    },
+    "admet/absorption_reg.pt": {
+      "sha256": "8e7a16e5c71e708d456a148a2d0c4a182b81db7f7417e2b838a26f7a3b09a929",
+      "size": 18883795
+    },
+    "admet/distribution_reg.pt": {
+      "sha256": "a6b425c35bf1f692b9bdb8c06e5615cece290e4ae6f334c6fcffcaa1dfe28a7d",
+      "size": 19281351
+    },
+    "admet/excretion_reg.pt": {
+      "sha256": "f882e30934202ba9a5367aa140ccd6c706fc057c7fd3d622912242fedf9eadb6",
+      "size": 18883662
+    },
+    "admet/metabolism_cla.pt": {
+      "sha256": "f5c9a194ef97aee7d9007de6c90ae0ee620121ea25169d441090089c23686a63",
+      "size": 23653019
+    },
+    "admet/pcp_reg.pt": {
+      "sha256": "0dd1368d57c12d67f7d4247e09cbbc7eb5abba82b9f71336c0ec3221bcd563ab",
+      "size": 20868468
+    },
+    "admet/tox21_cla.pt": {
+      "sha256": "489131a71ce47a2594b659704efa3813a4472d706cfb698d62b46edaa78e33ad",
+      "size": 22858295
+    },
+    "admet/toxicity_cla.pt": {
+      "sha256": "10c4e3bb646ec6d29f196b792072bee36133d7211224c34473b0288f6bce3f3e",
+      "size": 26037191
+    },
+    "admet/toxicity_reg.pt": {
+      "sha256": "de2cf5b20d6713511e5e4c8b62bc5d2a01c48134ef3b1e4328c3bd5681c572de",
+      "size": 19678061
+    },
+    "clip/checkpoint_avg_31_40.pt": {
+      "size": 346411489,
+      "sha256": "486dbbf6f618b2ef6315fa7631edd7a1c6f2e7c2bcdf0f5e3b80d4201e47e64c"
+    },
+    "clip/esm2_t12_35M_UR50D/config.json": {
+      "sha256": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+      "size": 778
+    },
+    "clip/esm2_t12_35M_UR50D/model.safetensors": {
+      "sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+      "size": 136008798
+    },
+    "clip/esm2_t12_35M_UR50D/special_tokens_map.json": {
+      "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "size": 125
+    },
+    "clip/esm2_t12_35M_UR50D/tokenizer_config.json": {
+      "sha256": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+      "size": 95
+    },
+    "clip/esm2_t12_35M_UR50D/vocab.txt": {
+      "sha256": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "size": 93
+    },
+    "lamgen/dual_target_ckpt": {
+      "sha256": "1fdbe6bc5cfca2f90b3abc9fd91bbeb47e86b883e54e5e98e6088e8531e0680e",
+      "size": 369476418
+    },
+    "lamgen/single_target_ckpt": {
+      "sha256": "27a871b2ea3c6360b29c8e975e97509198eb2c1b34a426d054a9e74bff0fe558",
+      "size": 369476002
+    },
+    "lamgen/triple_target_ckpt": {
+      "sha256": "1e2e752c5dba741a8160e508508e1632091ccedf9d4d83246a999a64c3e389d8",
+      "size": 369477003
+    },
+    "micro/LiTEN_DIPOLE.pt": {
+      "sha256": "71ef920cd544a951e97755f063ca596eeeba2f9153ae3c98933291ad7f74fc09",
+      "size": 23746324
+    }
+  }
+}

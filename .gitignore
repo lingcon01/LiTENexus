@@ -1,6 +1,7 @@
 # Local weights and run artifacts
 /checkpoints/*
 !/checkpoints/README.md
+!/checkpoints/manifest.json
 /outputs/
 *.pt
 *.pth

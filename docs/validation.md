@@ -2,15 +2,16 @@
 
 ## Run the checks
 
-From the project root, run the command-line tests, verify the runtime dependencies, and execute the bundled examples.
+From the project root, run the command-line tests, fetch the weights, verify the runtime dependencies, and execute the bundled examples.
 
 ```bash
 python3 -m unittest discover -s tests
+./run_litenexus.py download all
 ./run_litenexus.py check
 ./run_litenexus.py run all
 ```
 
-The command-line tests cover argument forwarding, interpreter selection, and the exit status when a configured interpreter is missing.
+The network-free tests also check task selection, local overrides, offline operation and corrupt downloads. The command-line tests cover argument forwarding, interpreter selection, and the exit status when a configured interpreter is missing.
 
 ## Expected results
 

@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from .weights import prepare
+
 ROOT = Path(__file__).resolve().parents[2]
 LAUNCHER = ROOT / "src/litenexus/launcher.sh"
 TASKS = {
@@ -20,6 +22,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="run_litenexus.py", description=__doc__)
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("list", help="show available tasks, inputs and outputs")
+    download = commands.add_parser("download", help="fetch and verify release weights without running models")
+    download.add_argument("task", nargs="?", choices=["all", *TASKS], default="all")
     check = commands.add_parser("check", help="check dependencies and files for bundled examples")
     check.add_argument("task", nargs="?", choices=["all", *TASKS], default="all")
     run = commands.add_parser("run", help="run inference with the task's native options")
@@ -34,14 +38,24 @@ def main(argv=None):
         for key, (name, inputs, outputs) in TASKS.items():
             print(f"{key:<10}{name:<16}{inputs:<32}{outputs}")
         return 0
+    # A ZIP extractor may discard executable bits on the shell launcher.
+    shell = ["bash", str(LAUNCHER)]
     if args.command == "check":
         tasks = TASKS if args.task == "all" else [args.task]
         failed = []
         for task in tasks:
-            status = subprocess.run([LAUNCHER, "check", task], check=False).returncode
+            status = subprocess.run([*shell, "check", task], check=False).returncode
             if status:
                 failed.append(task)
         if failed:
             print("Check failed for " + ", ".join(failed), file=sys.stderr)
         return int(bool(failed))
-    os.execv(LAUNCHER, [str(LAUNCHER), args.task, *args.options])
+    if args.command == "download" or (not any(x in args.options for x in ("-h", "--help"))
+                                      and (args.task != "all" or not args.options)):
+        try:
+            prepare(args.task, getattr(args, "options", []), prefetch=args.command == "download")
+        except (ValueError, OSError, RuntimeError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+    if args.command == "download":
+        return 0
+    os.execvp("bash", [*shell, args.task, *args.options])
