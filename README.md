@@ -178,21 +178,6 @@ LiTENexus/
 
 ---
 
-## 📊 Benchmark Performance
-
-The [ChemRxiv preprint, version 1](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1) reports the following results on full benchmarks. The examples above use small inputs to check that inference runs correctly.
-
-| Application | Benchmark | Reported result |
-| --- | --- | --- |
-| Property prediction | PharmaBench | Leading results on 25 of 33 metrics |
-| Property prediction | ADMETlab 3.0 | Leading results on 62 of 77 tasks |
-| Virtual screening | DUD-E | EF<sub>1%</sub> = 44.06 |
-| Virtual screening | LIT-PCBA | EF<sub>1%</sub> = 6.77 |
-
-The enrichment factor at 1% compares the hit rate in the top 1% of ranked compounds with the hit rate across the entire library.
-
----
-
 ## 📖 Citation
 
 If you use LiTENexus in your research, please cite the [ChemRxiv preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1).
