@@ -1,0 +1,18 @@
+{
+  "architectures": [
+    "GPT2LMHeadModel"
+  ],
+  "model_type": "GPT2LMHeadModel",
+  "vocab_size": 836,
+  "n_positions": 1800,
+  "n_ctx": 380,
+  "n_embd": 768,
+  "n_layer": 12,
+  "n_head": 8,
+  "task_specific_params": {
+    "text-generation": {
+      "do_sample": true,
+      "max_length": 500
+    }
+  }
+}

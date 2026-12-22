@@ -1,0 +1,31 @@
+{
+  "name": "PRMT5",
+  "lead_smiles": "C[C@H]1CC[C@H](c2ccc3scnc3c2)N(C(=O)C(=O)Nc2cnc(N)c3cn[nH]c23)C1",
+  "guidance": "uniform",
+  "fragment_mode": "builtin",
+  "objectives": [
+    {
+      "task": "absorption_reg:MDCK_Permeability",
+      "direction": "up",
+      "min_delta": 0.1,
+      "scale": 0.5
+    },
+    {
+      "task": "absorption_cla:Pgp_substrate",
+      "direction": "down",
+      "min_delta": 0.01,
+      "scale": 0.1
+    }
+  ],
+  "min_retained_parent_fraction": 0.7,
+  "min_heavy_atom_ratio": 0.7,
+  "max_heavy_atom_ratio": 1.35,
+  "required_core_smarts": [],
+  "protected_atom_indices_1based": [],
+  "candidate_budget": 256,
+  "per_plan_budget": 32,
+  "exploit_fraction": 0.75,
+  "seed": 42,
+  "top_n": 50,
+  "activity_constraints": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "PCNA",
+  "lead_smiles": "COc1cccc(Oc2ccccc2NC(=O)CNC(=O)c2cccc3ccccc23)c1",
+  "guidance": "gradient",
+  "fragment_mode": "builtin",
+  "objectives": [
+    {
+      "task": "metabolism_cla:HLM_stability",
+      "direction": "down",
+      "min_delta": 0.01,
+      "scale": 0.1
+    }
+  ],
+  "min_retained_parent_fraction": 0.7,
+  "min_heavy_atom_ratio": 0.7,
+  "max_heavy_atom_ratio": 1.35,
+  "required_core_smarts": [],
+  "protected_atom_indices_1based": [],
+  "candidate_budget": 32,
+  "per_plan_budget": 16,
+  "exploit_fraction": 0.75,
+  "seed": 42,
+  "top_n": 10,
+  "activity_constraints": []
+}

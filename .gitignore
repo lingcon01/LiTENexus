@@ -1,0 +1,20 @@
+# Local weights and run artifacts
+/checkpoints/*
+!/checkpoints/README.md
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*_target_ckpt
+*.lmdb-lock
+*.log
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+.DS_Store

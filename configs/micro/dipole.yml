@@ -1,0 +1,3 @@
+model:
+  name: LiTEN_DIPOLE
+  num_layers: 6

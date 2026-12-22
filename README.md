@@ -7,10 +7,10 @@
 <p>From atomic charges and molecular dipoles to virtual screening and molecular design</p>
 
 <p>
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/Python-3.12-blue.svg" alt="Python 3.12"></a>
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/PyTorch-2.4%20%26%202.6-red.svg" alt="PyTorch 2.4 and 2.6"></a>
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/CUDA-12.4-478333.svg" alt="CUDA 12.4"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache License 2.0"></a>
+  <a href="docs/environment.md"><img src="https://img.shields.io/badge/Python-3.12-blue.svg" alt="Python 3.12"></a>
+  <a href="docs/environment.md"><img src="https://img.shields.io/badge/PyTorch-2.4%20%26%202.6-red.svg" alt="PyTorch 2.4 and 2.6"></a>
+  <a href="docs/environment.md"><img src="https://img.shields.io/badge/CUDA-12.4-478333.svg" alt="CUDA 12.4"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache License 2.0 for original code"></a>
   <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1"><img src="https://img.shields.io/badge/ChemRxiv-v1-6353ae.svg" alt="ChemRxiv v1"></a>
 </p>
 
@@ -37,7 +37,7 @@ The [LiTENexus preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.1500338
 </p>
 
 <p align="center">
-  <em>The <a href="https://github.com/lingcon01/LiTENexus/blob/main/assets/abstract%20figure.png">full framework</a> includes LiTEN-FF for conformational search. The LiTENexus command-line interface covers the five tasks listed below.</em>
+  <em>The full framework includes LiTEN-FF for conformational search. The LiTENexus command-line interface covers the five tasks listed below.</em>
 </p>
 
 ---
@@ -52,25 +52,31 @@ The [LiTENexus preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.1500338
 | **Mol-Craft** · `molcraft` | A lead molecule, objectives, and structural constraints in JSON | Candidate structures, predicted property changes, and a shortlist |
 | **LaMGen** · `lamgen` | Target IDs and ESMC embeddings for one, two, or three proteins | Generated SMILES, torsion angles, raw tokens, and parsing status |
 
-The short name in each row is the task argument for `./run_litenexus.py run <task>`.
+Use `./run_litenexus.py run <task>` with the short name in the first column. Each task has its own sample inputs.
 
 ---
 
 ## 🚀 Quick Start
 
-**Access.** Explore the [LiTENexus online platform](https://cadd.zju.edu.cn/litenexus/) or read the [preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1). This repository contains the project overview and framework figure. The commands below require a separate installation of the LiTENexus inference package, including its model weights and sample inputs.
+Clone the repository and list the five tasks with Python 3. The list command and command-line tests run without model weights.
 
-Run the examples from the directory containing `run_litenexus.py`. The reference setup uses Python 3.12 with PyTorch 2.4 for Micro, ADMET, CLIP, and Mol-Craft, and PyTorch 2.6 for LaMGen. Set `PYTHON_BIN` and `LAMGEN_PYTHON_BIN` to point to the respective interpreters.
+```bash
+git clone https://github.com/lingcon01/LiTENexus.git
+cd LiTENexus
+./run_litenexus.py list
+python3 -m unittest discover -s tests
+```
+
+**Before running inference**, set up the [Python environments](docs/environment.md) and place the required weights in [checkpoints/](checkpoints/README.md). This repository includes the example inputs and configuration files. Model weights are distributed separately.
 
 ### Predict properties for one molecule
 
 ```bash
-./run_litenexus.py list
 ./run_litenexus.py check admet
 ./run_litenexus.py run admet --smiles CCO
 ```
 
-The last command predicts 77 properties for ethanol across nine task groups. Open the run directory printed in the terminal. Here are three predictions from `admet/admetlab3_pcp_reg_predictions.csv`, rounded to four decimal places.
+The last command predicts 77 properties for ethanol across [nine task groups](configs/admet/tasks.json). Open the run directory printed in the terminal. Here are three predictions from `admet/admetlab3_pcp_reg_predictions.csv`, rounded to four decimal places.
 
 | `smiles` | `logS` | `logD7.4` | `logP` |
 | --- | --- | --- | --- |
@@ -83,7 +89,7 @@ The last command predicts 77 properties for ethanol across nine task groups. Ope
 ./run_litenexus.py run all
 ```
 
-The default LiTENCLIP and Mol-Craft examples require CUDA. Each run creates a directory under `outputs/` with a log and a results folder for each selected task. Set `OUTPUT_ROOT` to change the parent directory.
+The default LiTENCLIP and Mol-Craft examples require CUDA. Each run creates a directory under `outputs/` with a log and a results folder for each selected task. Set `OUTPUT_ROOT` to change the parent directory. See [validation](docs/validation.md) for expected output counts and reference comparisons.
 
 ---
 
@@ -103,7 +109,7 @@ LiTEN-Micro preserves the atom order in `micro/predictions.sdf`. Use `PRED_MBIS_
 ./run_litenexus.py run admet --smiles_csv data/admet/example.csv --task_class absorption_reg
 ```
 
-This example predicts Caco-2 and MDCK permeability for six compounds. To use your own library, keep the lowercase `smiles` column. An optional `id` or `uid` column preserves compound identifiers.
+This example predicts Caco-2 and MDCK permeability for [six compounds](data/admet/example.csv). To use your own library, keep the lowercase `smiles` column. An optional `id` or `uid` column preserves compound identifiers.
 
 ### 🔍 Virtual Screening for ABL1
 
@@ -111,7 +117,7 @@ This example predicts Caco-2 and MDCK permeability for six compounds. To use you
 ./run_litenexus.py run clip
 ```
 
-The ABL1 example ranks 24 ligands. In `clip/ranking.csv`, compare `pocket_score` and `protein_score` to see how each branch contributes to the final `score`.
+The [ABL1 example](data/clip/abl1/) ranks 24 ligands. In `clip/ranking.csv`, compare `pocket_score` and `protein_score` to see how each branch contributes to the final `score`.
 
 **Sequence coverage.** The protein branch accepts 512 tokens, including two special tokens. For ABL1, it reads the first 510 of 1,130 residues. The pocket branch encodes the supplied structure independently. See `clip.log` for sequence lengths.
 
@@ -121,7 +127,7 @@ The ABL1 example ranks 24 ligands. In `clip/ranking.csv`, compare `pocket_score`
 ./run_litenexus.py run molcraft
 ```
 
-In the reference run, the PRMT5 example scored 16 candidates and selected three. Compare `molcraft/scores.csv` with `molcraft/shortlist.csv` to see which candidates meet the configured property thresholds.
+In the reference run, the [PRMT5 example](configs/molcraft/PRMT5_gradient_smoke.json) scored 16 candidates and selected three. Compare `molcraft/scores.csv` with `molcraft/shortlist.csv` to see which candidates meet the configured property thresholds.
 
 ### 🧬 Molecular Generation for One to Three Targets
 
@@ -133,18 +139,15 @@ In the reference run, the PRMT5 example scored 16 candidates and selected three.
 
 The examples use EGFR alone, EGFR with HER2, or EGFR with HER2 and ABL1. In `lamgen/generated.csv`, `valid_smiles` records whether RDKit parsed the structure and `ended` records whether the decoder sampled its end token.
 
-Append `--help` to any task command to inspect its options.
+For custom inputs and output fields, see the [inference guide](docs/inference.md). Append `--help` to any task command to inspect its options.
 
 ---
 
 ## 🏗️ System Architecture
 
-LiTEN-Micro, LiTEN-ADMET, and the ligand branch of LiTENCLIP share the LiTEN encoder interface. **Each task loads its own weights for the six encoder layers.** Micro uses scalar and vector features to predict dipoles. ADMET and LiTENCLIP pool scalar features for prediction and ranking.
+LiTEN-Micro, LiTEN-ADMET, and the ligand branch of LiTENCLIP share the [LiTEN encoder interface](models/backbones/liten.py). **Each task loads its own weights for the six encoder layers.** Micro uses scalar and vector features to predict dipoles. ADMET and LiTENCLIP pool scalar features for prediction and ranking.
 
 Mol-Craft uses ADMET gradients to choose where to edit a lead and ADMET predictions to score candidates. LaMGen uses a separate decoder conditioned on protein embeddings, with a dedicated checkpoint for each target count.
-
-<details>
-<summary>Directory layout of the inference package</summary>
 
 ```text
 LiTENexus/
@@ -152,7 +155,8 @@ LiTENexus/
 ├── run_litenexus.py      Command-line entry point
 ├── src/litenexus/        Argument parsing, task dispatch, and runtime checks
 ├── models/               Task models and shared components
-├── checkpoints/          Trained weights
+├── checkpoints/          Weight placement guide and local model weights
+├── assets/               Framework illustration
 ├── configs/              Model settings and task parameters
 ├── data/                 Sample molecules, proteins, and binding pockets
 ├── resources/            Vocabularies and fragment libraries
@@ -164,7 +168,7 @@ LiTENexus/
 └── outputs/              Run directories, results, and logs
 ```
 
-</details>
+[Model architecture](docs/architecture.md) · [Checkpoint guide](checkpoints/README.md) · [Examples](examples/README.md) · [Tests](tests/)
 
 ---
 
@@ -187,8 +191,8 @@ The enrichment factor at 1% compares the hit rate in the top 1% of ranked compou
 
 If you use LiTENexus in your research, please cite the [ChemRxiv preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1).
 
-**LiTENexus: An End-to-End Virtual Drug Discovery System Based on Quantum Chemical Grounding**  
-Qun Su, Qiaolin Gou, Hui Zhang, et al.  
+**LiTENexus: An End-to-End Virtual Drug Discovery System Based on Quantum Chemical Grounding**<br>
+Qun Su, Qiaolin Gou, Hui Zhang, et al.<br>
 *ChemRxiv*, 15 May 2026 · Version 1 · [DOI 10.26434/chemrxiv.15003380/v1](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003380/v1)
 
 ```bibtex
@@ -222,7 +226,7 @@ Qun Su, Qiaolin Gou, Hui Zhang, et al.
 
 ## 📄 License
 
-This repository is licensed under the [Apache License 2.0](LICENSE).
+Original LiTENexus code is licensed under the [Apache License 2.0](LICENSE). See [third-party notices](docs/licenses/README.md) for the LaMGen, Uni-Mol, Uni-Core, and MERU components, including the noncommercial terms for MERU-derived code.
 
 ---
 
